@@ -12,6 +12,7 @@ import FreeWeekPage from "./pages/FreeWeekPage.jsx";
 import RedwavePage from "./pages/RedwavePage.jsx";
 import SchedulePage from "./pages/SchedulePage.jsx";
 import PilatesPage from "./pages/PilatesPage.jsx";
+import BlackFridayPage from "./pages/BlackFridayPage.jsx";
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
           <Route path="/free-week" element={<FreeWeekPage />} />
           <Route path="/redwave" element={<RedwavePage />} />
           <Route path="/pilates" element={<PilatesPage />} />
+          <Route path="/black-friday" element={<BlackFridayPage />} />
         </Routes>
         <SiteFooter />
         <MobileStickyCTA />
