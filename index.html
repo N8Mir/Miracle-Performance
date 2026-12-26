@@ -168,6 +168,11 @@
             "https://cdn.isaac.www.wellnessliving.com/chatbot_v2/?app=6901c6c316b8c3ad2c160ee1"
           );
           s.setAttribute("data-env", "https://cdn.isaac.www.wellnessliving.com");
+          // The widget only starts on DOMContentLoaded, which has already fired
+          // by the time we load it. Replay it once or the chat never appears.
+          s.onload = function () {
+            document.dispatchEvent(new Event("DOMContentLoaded"));
+          };
           document.body.appendChild(s);
         }
 
