@@ -7,6 +7,7 @@
 | File | Status | Change |
 |---|---|---|
 | `index.html` | Edited | After the CAASI chat script loads, the page now replays the "page is ready" signal the chat waits for. |
+| `src/index.css` | Edited | On phones, the chat bubble sits above the bottom button bar so it doesn't cover "Call". |
 | `package.json` | Edited | Version 1.11.0 → 1.11.1. |
 
 ## Why

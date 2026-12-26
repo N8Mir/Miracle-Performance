@@ -45,3 +45,12 @@ html, body, #root { height: 100%; }
 .red-accent-glow {
   box-shadow: 0 0 40px rgba(255, 45, 45, 0.15);
 }
+
+/* CAASI chat bubble: on phones, sit above the fixed bottom button bar
+   (MobileStickyCTA, ~75px) so it doesn't cover the Call button. */
+@media (max-width: 767px) {
+  .concerto-cb.concerto-cb__bottom-right {
+    bottom: 90px !important;
+    right: 16px !important;
+  }
+}
