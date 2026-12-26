@@ -1,227 +1,135 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Check, Flame, Sparkles, HeartPulse, Timer } from "lucide-react";
-import { redwaveBenefits, redwaveClasses } from "../data/redwave";
-import ClassCardGallery from "../components/ClassCardGallery";
-import { redwaveClassCards } from "../data/classCards";
+import { Check } from "lucide-react";
+
+const MEMBER_LOGIN = "https://www.wellnessliving.com/login/miracleperformance";
+
+const WAYS = [
+  { title: "AFTER YOUR WORKOUT", desc: "Finish class, then cool down in the heat before you head out." },
+  { title: "STRETCH + MOBILITY", desc: "Work through hips, hamstrings, back and shoulders at your own pace." },
+  { title: "HEAT + LIGHT ONLY", desc: "Skip the stretching. Sit or lie down with the infrared heat and red light on." },
+];
+
+const FACTS = [
+  { stat: "10–30", label: "MINUTES" },
+  { stat: "SELF-LED", label: "AT YOUR OWN PACE" },
+  { stat: "$0", label: "INCLUDED FOR MEMBERS" },
+];
+
+const BENEFITS = [
+  { title: "Infrared heat", desc: "Warms you up so stretching and mobility work feel easier." },
+  { title: "Red + near-infrared light", desc: "Wavelengths from 630 to 850nm, a range that's been studied for muscle recovery and soreness." },
+  { title: "Time to slow down", desc: "A calm room, away from the training floor." },
+];
 
 export default function RedwavePage() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="overflow-x-hidden w-full bg-black">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-black text-white">
-        <div className="absolute inset-0 opacity-30 bg-[url('/redwave-hero.webp')] bg-cover bg-center" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black" />
-
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
-          {/* Logo */}
-          <div className="flex items-center gap-3">
-            <img
-              src="/redwave-logo.webp"
-              alt="Redwave"
-              className="h-10 md:h-12 w-auto"
-              loading="eager"
-            />
-            <span className="text-xs uppercase tracking-wider text-white/70">
-              Included with membership + packs
-            </span>
-          </div>
-
-          <h1 className="mt-4 text-3xl md:text-5xl font-extrabold">
-            Redwave Infrared Studio
+      <section className="relative pt-32 md:pt-44 pb-16 md:pb-24 px-6 md:px-8">
+        <div className="absolute inset-0 opacity-40 bg-[url('/redwave-studio.webp')] bg-cover bg-center" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/60 to-black" />
+        <div className="relative max-w-7xl mx-auto">
+          <img src="/redwave-logo.webp" alt="Redwave" width={1993} height={570} className="w-44 h-auto" />
+          <h1 className="mt-6 font-headline font-black text-5xl md:text-8xl tracking-tighter italic uppercase text-white leading-none">
+            INFRARED <span className="text-redwave text-glow-red">RECOVERY</span>
           </h1>
-          <p className="mt-4 max-w-2xl text-white/85">
-            A purpose-built infrared + 850nm near-infrared light studio designed
-            for performance, mobility, and recovery.
+          <p className="mt-6 font-body text-xl text-white/80 max-w-2xl">
+            Self-led sessions with infrared heat and red light. Come in after class, stretch, or just
+            relax. Members only, and included free with every membership.
           </p>
-
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-10 flex flex-col sm:flex-row gap-4">
             <a
-              href="https://www.wellnessliving.com/schedule/miracleperformance"
+              href={MEMBER_LOGIN}
               target="_blank"
               rel="noreferrer"
-              className="px-5 py-3 rounded-2xl bg-red-600 text-white font-semibold hover:bg-red-700"
+              className="bg-redwave text-black text-center font-headline font-bold text-lg px-10 py-5 hover:bg-white transition-all"
             >
-              Book Redwave
+              MEMBERS: BOOK A SESSION
             </a>
             <Link
-              to="/free-week"
-              className="px-5 py-3 rounded-2xl border border-white/30 hover:bg-white/10"
+              to="/pricing"
+              className="border border-white/40 text-white text-center font-headline font-bold text-lg px-10 py-5 hover:bg-white hover:text-black transition-all"
             >
-              Claim Free Week
+              SEE MEMBERSHIPS
             </Link>
           </div>
-
-          <div className="mt-6 flex flex-wrap gap-2 text-sm">
-            {["Infrared heat", "850nm near-infrared light", "Guided recovery", "Self-led blocks"].map((t) => (
-              <span
-                key={t}
-                className="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white/90"
-              >
-                {t}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Class Cards */}
-      <section className="py-12 md:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-end justify-between gap-6 flex-wrap">
-            <div>
-              <h2 className="text-2xl md:text-3xl font-bold">Redwave Classes</h2>
-              <p className="mt-3 text-gray-600 max-w-3xl">
-                Swipe (mobile) or click (desktop) to view each class card.
-                Redwave is included with memberships and class packs.
-              </p>
-            </div>
-            <a
-              href="https://www.wellnessliving.com/schedule/miracleperformance"
-              target="_blank"
-              rel="noreferrer"
-              className="px-5 py-3 rounded-2xl bg-black text-white font-semibold hover:opacity-90"
-            >
-              View Schedule
-            </a>
-          </div>
-
-          <ClassCardGallery items={redwaveClassCards} variant="redwave" />
-        </div>
-      </section>
-
-      {/* Benefits */}
-      <section className="py-12 md:py-16 bg-red-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl md:text-3xl font-bold">Why Infrared + 850nm?</h2>
-          <p className="mt-3 text-gray-600 max-w-3xl">
-            Redwave sessions are built to make your training feel better and your
-            recovery more effective. (Not medical advice—this is wellness + performance programming.)
-          </p>
-
-          <div className="mt-8 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {redwaveBenefits.map((b) => (
-              <div key={b.title} className="p-6 rounded-2xl border bg-white">
-                <div className="font-semibold">{b.title}</div>
-                <p className="mt-2 text-sm text-gray-600">{b.desc}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { icon: <Flame className="w-6 h-6" />, title: "Warm up faster", desc: "Infrared warmth supports readiness so movement feels smoother." },
-              { icon: <Sparkles className="w-6 h-6" />, title: "Recovery support", desc: "Near-infrared photobiomodulation is studied for recovery and soreness support." },
-              { icon: <HeartPulse className="w-6 h-6" />, title: "Feel-good finish", desc: "Many people leave feeling looser, calmer, and recharged." },
-              { icon: <Timer className="w-6 h-6" />, title: "Time efficient", desc: "20-minute self-led blocks and 50–60 minute classes." },
-            ].map((x) => (
-              <div key={x.title} className="p-6 rounded-2xl border bg-white">
-                <div className="w-11 h-11 rounded-xl bg-red-600/10 text-red-700 flex items-center justify-center">
-                  {x.icon}
-                </div>
-                <div className="mt-4 font-semibold">{x.title}</div>
-                <p className="mt-2 text-sm text-gray-600">{x.desc}</p>
+          <div className="mt-14 flex flex-wrap gap-x-14 gap-y-6 border-t border-white/15 pt-8">
+            {FACTS.map((f) => (
+              <div key={f.label}>
+                <div className="font-headline font-black text-3xl text-redwave">{f.stat}</div>
+                <div className="mt-1 text-xs uppercase tracking-widest text-white/70">{f.label}</div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* The Redwave Difference */}
-      <section className="py-12 md:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-10 items-center">
-            <div className="rounded-2xl overflow-hidden border bg-white">
-              <img
-                src="/redwave-studio.webp"
-                alt="Redwave Infrared Studio"
-                className="w-full h-[340px] object-cover"
-                loading="lazy"
-              />
-            </div>
-
-            <div>
-              <h2 className="text-2xl md:text-3xl font-bold">The Redwave Difference</h2>
-              <p className="mt-3 text-gray-600">
-                Redwave isn’t “just heat.” It’s a structured studio experience built
-                to pair with your training: warm-up, recovery, mobility, and performance-focused movement.
-              </p>
-
-              <ul className="mt-6 space-y-3 text-sm text-gray-700">
-                {[
-                  "Included in all memberships + class packs",
-                  "Guided IR formats + self-led blocks",
-                  "Designed to pair before/after Strength, Met-Con, Climb, and Boxing",
-                  "Performance vibe: calm, focused, and efficient",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2">
-                    <Check className="w-5 h-5 mt-0.5 text-red-700" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                  href="https://www.wellnessliving.com/schedule/miracleperformance"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="px-5 py-3 rounded-2xl bg-red-600 text-white hover:bg-red-700"
-                >
-                  Book Redwave
-                </a>
-                <Link to="/" className="px-5 py-3 rounded-2xl border hover:bg-gray-50">
-                  Back to Home
-                </Link>
+      {/* Ways to use it */}
+      <section className="py-16 md:py-24 px-6 md:px-8 bg-surface-container-lowest border-t border-redwave/20">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="font-headline text-4xl md:text-6xl font-black tracking-tighter italic uppercase text-white">
+            THREE WAYS TO USE IT
+          </h2>
+          <div className="mt-10 grid md:grid-cols-3 gap-px bg-outline-variant/20">
+            {WAYS.map((w) => (
+              <div key={w.title} className="bg-surface-container p-8 md:p-10 border-t-4 border-redwave">
+                <h3 className="font-headline font-bold text-xl text-white">{w.title}</h3>
+                <p className="mt-3 font-body text-on-surface-variant">{w.desc}</p>
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Class Menu */}
-      <section className="py-12 md:py-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl md:text-3xl font-bold">Redwave Class Menu</h2>
-          <p className="mt-3 text-gray-600 max-w-3xl">Quick descriptions for each format.</p>
-
-          <div className="mt-8 grid md:grid-cols-2 xl:grid-cols-3 gap-6">
-            {redwaveClasses.map((c) => (
-              <div key={c.name} className="p-6 rounded-2xl border bg-white">
-                <div className="flex items-baseline justify-between gap-3">
-                  <div className="font-semibold text-lg">{c.name}</div>
-                  <span className="text-xs text-gray-500 whitespace-nowrap">{c.duration}</span>
-                </div>
-                <p className="mt-3 text-sm text-gray-600">{c.desc}</p>
-
-                <div className="mt-5 flex gap-3 flex-wrap">
-                  <a
-                    href="https://www.wellnessliving.com/schedule/miracleperformance"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex px-4 py-2 rounded-xl bg-red-600 text-white hover:bg-red-700 text-sm font-semibold"
-                  >
-                    Book This
-                  </a>
-                  <a
-                    href="sms:12168329212"
-                    className="inline-flex px-4 py-2 rounded-xl border hover:bg-gray-50 text-sm font-semibold"
-                  >
-                    Text Questions
-                  </a>
-                </div>
-              </div>
-            ))}
+      {/* The studio */}
+      <section className="py-16 md:py-24 px-6 md:px-8 border-t border-white/5">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <img
+            src="/redwave-studio.webp"
+            alt="Inside the Redwave infrared studio at Miracle Performance"
+            width={1600}
+            height={1200}
+            loading="lazy"
+            className="w-full h-auto border border-redwave/20"
+          />
+          <div>
+            <h2 className="font-headline text-4xl md:text-5xl font-black tracking-tighter italic uppercase text-white">
+              WHAT'S IN THE ROOM
+            </h2>
+            <ul className="mt-8 space-y-6">
+              {BENEFITS.map((b) => (
+                <li key={b.title} className="flex gap-3">
+                  <Check className="text-redwave shrink-0 mt-1" size={20} />
+                  <div>
+                    <div className="font-headline font-bold text-white">{b.title}</div>
+                    <p className="mt-1 font-body text-on-surface-variant">{b.desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 font-body text-sm text-on-surface-variant">
+              Redwave is a wellness service, not medical treatment. Check with your doctor first if
+              you're pregnant, have a heart condition or are sensitive to heat.
+            </p>
           </div>
-
-          <p className="mt-8 text-sm text-gray-600">
-            Not sure where to start? Text{" "}
-            <a href="sms:12168329212" className="text-red-700 hover:underline">
-              216-832-9212
-            </a>{" "}
-            and we’ll recommend a first session.
-          </p>
         </div>
+      </section>
+
+      {/* CTA */}
+      <section className="bg-redwave py-12 md:py-20 px-8 text-center">
+        <h2 className="font-headline font-black text-4xl md:text-6xl tracking-tighter uppercase italic text-black">
+          NOT A MEMBER YET?
+        </h2>
+        <p className="mt-4 font-body text-lg text-black/80">
+          Start with a free week of classes. Redwave comes with your membership when you join.
+        </p>
+        <Link
+          to="/free-week"
+          className="mt-8 inline-block bg-black text-white px-10 py-5 font-headline font-bold text-lg hover:bg-surface-container transition-all"
+        >
+          GET MY FREE WEEK
+        </Link>
       </section>
     </main>
   );

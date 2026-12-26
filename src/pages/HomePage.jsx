@@ -45,7 +45,7 @@ export default function HomePage() {
 
     {/* Subline */}
     <p className="font-body text-lg text-white/70 max-w-md mb-10">
-      8 unique small-group classes with expert coaches designed to make you move better and feel better.
+      Coached small-group classes in strength, conditioning, climbing and boxing, built to make you move better and feel better.
       This is not a gym. This is Miracle Performance.
     </p>
 
@@ -69,8 +69,8 @@ export default function HomePage() {
     <div className="grid grid-cols-2 md:flex md:flex-wrap gap-6 pt-8 border-t border-white/10">
       {[
         { stat: "20+", label: "YEARS COACHING" },
-        { stat: "60+", label: "WEEKLY CLASSES" },
-        { stat: "5",   label: "REDWAVE FORMATS" },
+        { stat: "40", label: "WEEKLY CLASSES" },
+        { stat: "4",   label: "CLASS TYPES" },
         { stat: "5★",  label: "82 REVIEWS" },
       ].map(({ stat, label }) => (
         <div key={label}>
@@ -287,8 +287,8 @@ export default function HomePage() {
               <img
                 src="/redwave-studio.webp"
                 alt="Redwave Infrared Studio"
-                width={4032}
-                height={3024}
+                width={1600}
+                height={1200}
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-cover"
@@ -309,10 +309,9 @@ export default function HomePage() {
             </div>
 
             <p className="font-body text-lg text-white/70 leading-relaxed">
-              Redwave Infrared Studio is a modern wellness space combining infrared heat and red light therapy with
-              movement, recovery, and relaxation. Infrared helps improve circulation, ease muscle tension, and support
-              recovery, while red light therapy may help reduce inflammation, support skin health, and enhance cellular
-              repair.
+              Our recovery room pairs infrared heat with red light. Sessions are self-led and run 10 to 30 minutes:
+              cool down after class, stretch, or just relax. It's for members only, and it's included free with every
+              membership.
             </p>
 
             <div>
@@ -346,137 +345,6 @@ export default function HomePage() {
             >
               EXPLORE REDWAVE →
             </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Redwave Class Series */}
-      <section className="py-16 md:py-16 px-8 bg-black relative overflow-hidden">
-        {/* Header */}
-        <div className="max-w-7xl mx-auto mb-10 md:mb-20">
-          <span className="font-headline text-redwave font-black tracking-widest text-sm uppercase mb-4 block">
-            INFRARED RECOVERY
-          </span>
-          <h2 className="font-headline text-4xl md:text-7xl font-black tracking-tighter uppercase italic text-glow-red">
-            <span className="text-redwave">REDWAVE </span>
-            <span className="text-white/20">CLASS SERIES</span>
-          </h2>
-        </div>
-
-        {/* Cards */}
-        <div className="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-8">
-          {[
-            {
-              img: "/class-cards/ir-active-recovery.webp",
-              badge: "RECOVERY",
-              title: "IR ACTIVE RECOVERY",
-              bullets: ["Release tension", "Improve mobility", "Accelerate muscle repair"],
-            },
-            {
-              img: "/class-cards/ir-functional-flow.webp",
-              badge: "FLOW",
-              title: "IR FUNCTIONAL FLOW",
-              bullets: ["Improve flexibility", "Enhance stability", "Functional strength"],
-            },
-            {
-              img: "/class-cards/ir-pilates-barre-fusion.webp",
-              badge: "SCULPT",
-              title: "IR PILATES + BARRE",
-              bullets: ["Strengthen core", "Improve posture", "Sculpt lean muscle"],
-            },
-            {
-              img: "/class-cards/ir-climb-yoga.webp",
-              badge: "HYBRID",
-              title: "IR CLIMB + YOGA",
-              bullets: ["Build endurance", "Improve mobility", "Accelerate recovery"],
-            },
-          ].map(({ img, badge, title, bullets }) => (
-            <div key={title} className="flex flex-col bg-surface-container-high border-b-4 border-redwave group">
-              {/* Image */}
-              <div className="relative aspect-[3/4] overflow-hidden">
-                <img
-                  src={img}
-                  alt={title}
-                  width={1080}
-                  height={1350}
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute inset-0 w-full h-full object-cover grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-redwave-dark/60 to-transparent group-hover:opacity-0 transition-all duration-300" />
-                <div className="absolute top-4 right-4 z-10">
-                  <div className="bg-redwave text-white px-3 py-1 font-headline text-[10px] font-black tracking-widest uppercase">
-                    {badge}
-                  </div>
-                </div>
-                <div className="absolute bottom-4 left-8 pointer-events-none">
-                  <h3 className="font-headline text-2xl font-black text-white leading-none">{title}</h3>
-                </div>
-              </div>
-
-              {/* Body */}
-              <div className="p-8 space-y-6 flex flex-col flex-1">
-                <ul className="space-y-3 flex-1">
-                  {bullets.map((b) => (
-                    <li key={b} className="flex items-start gap-2 text-xs font-bold tracking-tight uppercase text-white/80">
-                      <Zap className="text-redwave mt-px shrink-0" size={14} />
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href="https://www.wellnessliving.com/schedule/miracleperformance"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="block w-full bg-white text-redwave-dark text-[10px] font-black tracking-widest px-4 py-3 uppercase text-center hover:bg-redwave hover:text-white transition-colors"
-                >
-                  BOOK NOW
-                </a>
-              </div>
-            </div>
-          ))}
-
-          {/* 5th card — Self-guided session */}
-          <div className="col-span-2 xl:col-span-1 flex flex-col bg-surface-container-high border-b-4 border-redwave group">
-            {/* No-image panel */}
-            <div className="relative aspect-[3/4] overflow-hidden flex items-center justify-center">
-              {/* Red glow circle */}
-              <svg className="absolute inset-0 w-full h-full" viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
-                <defs>
-                  <radialGradient id="redGlow" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="#ff2d2d" stopOpacity="0.25" />
-                    <stop offset="100%" stopColor="#ff2d2d" stopOpacity="0" />
-                  </radialGradient>
-                </defs>
-                <ellipse cx="150" cy="200" rx="140" ry="140" fill="url(#redGlow)" />
-              </svg>
-              <div className="absolute top-4 right-4 z-10">
-                <div className="bg-redwave text-white px-3 py-1 font-headline text-[10px] font-black tracking-widest uppercase">
-                  SELF-GUIDED
-                </div>
-              </div>
-              <div className="absolute bottom-4 left-8 pointer-events-none">
-                <h3 className="font-headline text-2xl font-black text-white leading-none">POST-WORKOUT<br />RECOVERY</h3>
-              </div>
-            </div>
-
-            {/* Body */}
-            <div className="p-8 space-y-6 flex flex-col flex-1">
-              <ul className="space-y-3 flex-1">
-                {["30-min session", "Video-led", "5 phases"].map((b) => (
-                  <li key={b} className="flex items-start gap-2 text-xs font-bold tracking-tight uppercase text-white/80">
-                    <Zap className="text-redwave mt-px shrink-0" size={14} />
-                    {b}
-                  </li>
-                ))}
-              </ul>
-              <Link
-                to="/redwave"
-                className="block w-full bg-white text-redwave-dark text-[10px] font-black tracking-widest px-4 py-3 uppercase text-center hover:bg-redwave hover:text-white transition-colors"
-              >
-                LEARN MORE →
-              </Link>
-            </div>
           </div>
         </div>
       </section>
@@ -664,16 +532,15 @@ export default function HomePage() {
               BEACHWOOD, OH.
             </h2>
             <div className="space-y-1 font-body text-white/70 text-lg">
-              <p>23400 Mercantile Rd, Suite 4/5</p>
+              <p>23400 Mercantile Rd, Suites 4 &amp; 5</p>
               <p>Beachwood, OH 44122</p>
             </div>
             <p className="font-body text-white/70">
               <a href="tel:12168329212" className="hover:text-white transition-colors">(216) 832-9212</a>
             </p>
             <div className="space-y-1 text-xs font-bold uppercase tracking-wide text-white/70">
-              <p>Mon–Fri: 5:30am – 8:00pm</p>
-              <p>Sat: 7:00am – 12:00pm</p>
-              <p>Sun: 8:30am – 10:00am</p>
+              <p>Open for classes and by appointment</p>
+              <p><Link to="/schedule" className="underline hover:text-white">See class times</Link></p>
             </div>
             <a
               href="https://www.google.com/maps/search/?api=1&query=Miracle+Performance+Beachwood+OH"
@@ -716,7 +583,7 @@ export default function HomePage() {
             BOOK A FREE TRIAL
           </Link>
           <Link
-            to="/#classes"
+            to="/schedule"
             className="w-full sm:w-auto border-2 border-black text-black px-10 py-5 font-headline font-bold text-lg hover:bg-black hover:text-white transition-all min-h-[44px]"
           >
             VIEW SCHEDULE

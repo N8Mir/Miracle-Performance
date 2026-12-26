@@ -37,7 +37,7 @@ export const memberships = [
 // direct product links (k_id) are available. Swap in exact links when created.
 const CATALOG = "https://www.wellnessliving.com/rs/catalog-view.html?k_business=136685";
 
-// One-time purchases. All class types included — strength, conditioning, MP Climb, Redwave.
+// One-time purchases. All class types included. Redwave is members only, so it is not part of packs.
 export const packages = [
   {
     name: "DROP-IN",

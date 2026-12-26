@@ -8,7 +8,7 @@ const INCLUDED = ["STRENGTH", "CONDITIONING", "MP CLIMB", "REDWAVE"];
 const FAQ_ITEMS = [
   {
     q: "How do memberships work?",
-    a: "Pick the plan that matches how often you train — 2x, 3x, or 4x a week, or Unlimited. Every membership is billed monthly and includes access to all class types. Book your sessions through the WellnessLiving app.",
+    a: "Pick the plan that matches how often you train — 2x, 3x, or 4x a week, or Unlimited. Every membership is billed monthly, renews automatically until you cancel, and includes access to all class types. Book your sessions through the WellnessLiving app.",
   },
   {
     q: "Am I locked into a contract?",
@@ -24,11 +24,11 @@ const FAQ_ITEMS = [
   },
   {
     q: "Is Redwave included?",
-    a: "Yes. Redwave is included in every membership and every package at no extra cost — the same as any other class on the schedule.",
+    a: "Yes, with every membership at no extra cost. Redwave is our self-led infrared recovery room. Sessions run 10 to 30 minutes and are for members only, so class packs and drop-ins don't include it.",
   },
   {
     q: "How do I get started?",
-    a: "Your first full week is free for new members — no credit card, no commitment. Click 'Start Free Week', fill out a short form, and we'll get you booked into your first class. After your trial, pick the plan that fits your training frequency and you're set.",
+    a: "Your first full week is free for new members — no credit card, no commitment. Click 'Start Free Week', fill out a short form, then pick your first class from the schedule. After your trial, pick the plan that fits your training frequency and you're set.",
   },
 ];
 
@@ -175,7 +175,7 @@ export default function PricingPage() {
           <div className="flex flex-col sm:flex-row items-center gap-6">
             <img src="/redwave-logo.webp" alt="Redwave" className="h-8 w-auto" />
             <p className="font-body text-on-surface-variant text-sm text-center sm:text-left">
-              Included in <span className="text-white font-bold">every membership and every package</span> — no add-on fee.
+              Included in <span className="text-white font-bold">every membership</span> at no extra cost. Self-led, members only.
             </p>
           </div>
           <Link
@@ -301,7 +301,7 @@ export default function PricingPage() {
             BOOK A FREE TRIAL
           </Link>
           <Link
-            to="/#classes"
+            to="/schedule"
             className="w-full sm:w-auto border-2 border-black text-black px-10 py-5 font-headline font-bold text-lg hover:bg-black hover:text-white transition-all min-h-[44px]"
           >
             VIEW SCHEDULE

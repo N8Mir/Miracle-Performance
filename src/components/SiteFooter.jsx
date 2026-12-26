@@ -14,7 +14,7 @@ export default function SiteFooter() {
             STRENGTH · CONDITIONING · RECOVERY
           </p>
           <div className="mt-6 space-y-1 text-sm text-on-surface-variant">
-            <p>23400 Mercantile Rd, Suite 4/5</p>
+            <p>23400 Mercantile Rd, Suites 4 &amp; 5</p>
             <p>Beachwood, OH 44122</p>
             <p>
               <a href="tel:12168329212" className="hover:text-white transition-colors">
