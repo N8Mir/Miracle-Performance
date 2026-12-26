@@ -53,4 +53,8 @@ html, body, #root { height: 100%; }
     bottom: 90px !important;
     right: 16px !important;
   }
+  .concerto-cb__fprompt {
+    bottom: 152px !important;
+    right: 16px !important;
+  }
 }
