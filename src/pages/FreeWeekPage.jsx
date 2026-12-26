@@ -23,6 +23,12 @@ const FAQ = [
 ];
 
 export default function FreeWeekPage() {
+  // Keep the chat bubble, but don't let its greeting pop up over the form.
+  React.useEffect(() => {
+    document.body.classList.add("no-chat-greeting");
+    return () => document.body.classList.remove("no-chat-greeting");
+  }, []);
+
   return (
     <main className="overflow-x-hidden w-full bg-black">
       {/* Offer + form */}

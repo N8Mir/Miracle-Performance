@@ -5,6 +5,9 @@ import { PILATES_BOOK_URL, PILATES_TEXT } from "../data/pilates";
 export default function MobileStickyCTA() {
   const { pathname } = useLocation();
 
+  // The form is already on this page; the bar would only cover it.
+  if (pathname.startsWith("/free-week")) return null;
+
   // Pilates page gets its own booking bar in the studio palette.
   if (pathname.startsWith("/pilates")) {
     return (
@@ -32,21 +35,12 @@ export default function MobileStickyCTA() {
   return (
     <div className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t bg-white p-3 shadow-lg">
       <div className="flex gap-2">
-        {pathname === "/free-week" ? (
-          <a
-            href="#claim"
-            className="flex-1 text-center px-4 py-3 rounded-xl bg-blue-700 text-white font-semibold"
-          >
-            Go to the Form
-          </a>
-        ) : (
-          <Link
-            to="/free-week"
-            className="flex-1 text-center px-4 py-3 rounded-xl bg-blue-700 text-white font-semibold"
-          >
-            Start Free Week
-          </Link>
-        )}
+        <Link
+          to="/free-week"
+          className="flex-1 text-center px-4 py-3 rounded-xl bg-blue-700 text-white font-semibold"
+        >
+          Start Free Week
+        </Link>
         <a
           href="tel:12168329212"
           className="px-4 py-3 rounded-xl border font-semibold"

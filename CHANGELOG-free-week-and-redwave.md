@@ -11,7 +11,8 @@
 | `src/pages/RedwavePage.jsx` | Rewritten | Self-led recovery only: 10 to 30 minutes, members only, free with membership. All classes removed. |
 | `src/pages/HomePage.jsx` | Edited | Redwave class section removed. 40 weekly classes, 4 class types. Hours now say classes and by appointment. Suites 4 & 5. |
 | `src/pages/PricingPage.jsx` | Edited | Redwave comes with memberships, not packs. Memberships renew monthly until cancelled. |
-| `src/components/MobileStickyCTA.jsx` | Edited | On the free week page, the phone button jumps to the form. |
+| `src/components/MobileStickyCTA.jsx` | Edited | Hidden on the free week page, where it covered the form. |
+| `src/index.css` | Edited | On the free week page, the chat bubble stays but its greeting no longer opens over the form. |
 | `src/components/SiteFooter.jsx` | Edited | Suites 4 & 5. |
 | `src/data/pricing.js` | Edited | Code comment only. |
 | `index.html`, `public/llms.txt`, `public/ai-catalog.json` | Edited | Same Redwave, suite and hours corrections for Google and AI search tools. |

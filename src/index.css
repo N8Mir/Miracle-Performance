@@ -58,3 +58,8 @@ html, body, #root { height: 100%; }
     right: 16px !important;
   }
 }
+
+/* Free week page: the greeting card would open on top of the form. */
+.no-chat-greeting .concerto-cb__fprompt {
+  display: none !important;
+}
